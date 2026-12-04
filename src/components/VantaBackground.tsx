@@ -41,11 +41,14 @@ export default function VantaBackground() {
         transition: 'opacity 0.6s ease',
       })
       video.addEventListener('canplay', () => {
+        console.log('canplay fired', bg)
         video.style.opacity = '1'
-        video.play().catch(() => {})
+        video.play().catch((e) => console.log('play error', e))
       }, { once: true })
+      video.addEventListener('error', (e) => console.log('video error', e))
       containerRef.current!.appendChild(video)
       video.load()
+      console.log('video src set to', video.src, 'readyState', video.readyState)
       return
     }
 
