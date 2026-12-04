@@ -40,8 +40,12 @@ export default function VantaBackground() {
         opacity: '0',
         transition: 'opacity 0.6s ease',
       })
-      video.addEventListener('canplay', () => { video.style.opacity = '1' }, { once: true })
+      const show = () => { video.style.opacity = '1' }
+      video.addEventListener('canplay', show, { once: true })
+      video.addEventListener('loadeddata', show, { once: true })
+      setTimeout(() => { video.style.opacity = '1' }, 1000)
       containerRef.current!.appendChild(video)
+      video.play().catch(() => { video.style.opacity = '1' })
       return
     }
 
