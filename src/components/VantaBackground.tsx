@@ -27,7 +27,8 @@ export default function VantaBackground() {
 
     if (bg === 'waves' || bg === 'forest' || bg === 'universe' || bg === 'sunset') {
       const video = document.createElement('video')
-      const srcMap: Record<string, string> = { waves: '/bg-waves.mp4', forest: '/bg-forest.mp4', universe: '/bg-universe.mp4', sunset: '/bg-sunset.mp4' }
+      const BASE = 'https://bghvkdenhdbnkztbvxgy.supabase.co/storage/v1/object/public/VIDEO%20CORRECTO'
+      const srcMap: Record<string, string> = { waves: `${BASE}/bg-waves.mp4`, forest: `${BASE}/bg-forest.mp4`, universe: `${BASE}/bg-universe.mp4`, sunset: `${BASE}/bg-sunset.mp4` }
       video.src = srcMap[bg]
       video.autoplay = true
       video.loop = true
@@ -41,14 +42,11 @@ export default function VantaBackground() {
         transition: 'opacity 0.6s ease',
       })
       video.addEventListener('canplay', () => {
-        console.log('canplay fired', bg)
         video.style.opacity = '1'
-        video.play().catch((e) => console.log('play error', e))
+        video.play().catch(() => {})
       }, { once: true })
-      video.addEventListener('error', (e) => console.log('video error', e))
       containerRef.current!.appendChild(video)
       video.load()
-      console.log('video src set to', video.src, 'readyState', video.readyState)
       return
     }
 
